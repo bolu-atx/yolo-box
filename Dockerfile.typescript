@@ -1,0 +1,24 @@
+# TypeScript development sandbox for Claude Code
+FROM claude-sandbox-base:latest
+
+# Install TypeScript ecosystem
+RUN npm install -g \
+    typescript \
+    ts-node \
+    tsx \
+    jest \
+    @types/jest \
+    ts-jest \
+    vitest \
+    eslint \
+    prettier \
+    @typescript-eslint/parser \
+    @typescript-eslint/eslint-plugin
+
+# Install pnpm and yarn as alternative package managers
+RUN npm install -g pnpm yarn
+
+# Verify installations
+RUN node --version && npm --version && tsc --version && git --version && gh --version
+
+ENTRYPOINT ["claude", "--dangerously-skip-permissions"]
